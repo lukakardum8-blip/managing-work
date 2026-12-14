@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stan S4 – moj prijedlog rasporeda</title>
+<meta name="claude:search" content="Tlocrt stana od oko 40 m² s prijedlogom rasporeda namještaja: linijska kuhinja, šank-otok koji služi kao stol za jelo, kauč na razvlačenje za dvije osobe i spavaća soba s bračnim krevetom. Uz tlocrt je usporedba triju postojećih varijanti i objašnjenje zašto je odabran ovaj raspored. Izgleda kao arhitektonski idejni nacrt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1b26);--ink:light-dark(#10223a,#e8eef3);--mute:light-dark(#4d5f72,#a9b8c6);
+--sea:#0f4c6e;--sky:light-dark(#e7f1f7,#13293a);--acc:#e8743b;--line:light-dark(#d5dee6,#24394b);
+--floor:#fbf8f3;--wall:#1d2a36;--wood:#d8b48c;--kit:#c7875a;--sofa:#8fa9bb;--bed:#cfdbe4;--tile:#e3edf2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}
+h2{font-size:clamp(24px,3vw,32px);font-weight:600;margin-bottom:14px}
+h3{font-size:19px;font-weight:600;margin-bottom:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--sea);color:#fff;padding:34px 0 30px}
+header p{max-width:68ch;margin:12px 0 0;font-size:17px;color:#d8e9f3}
+header b{color:#ffb98f}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;padding:28px 0 10px;align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.plan{background:var(--sky);border-radius:14px;padding:10px}
+.plan svg{width:100%;height:auto;display:block}
+.note{font-size:13px;color:var(--mute);margin:8px 4px 0}
+.pts{display:grid;gap:14px}
+.pt{border-top:2px solid var(--line);padding-top:12px}
+.pt .n{display:inline-block;background:var(--acc);color:#fff;font:600 14px Outfit,sans-serif;width:26px;height:26px;border-radius:50%;text-align:center;line-height:26px;margin-right:8px}
+.pt p{margin:4px 0 0}
+section{padding:34px 0}
+.alt{background:var(--sky)}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.v{background:var(--bg);border-radius:12px;padding:18px}
+.v.win{outline:3px solid var(--acc)}
+.v .tag{font-size:13px;font-weight:600;color:var(--acc)}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bar i{display:block;height:10px;border-radius:5px;background:var(--sea)}
+.v.win .bar i{background:var(--acc)}
+.bar span.t{display:block;background:var(--line);border-radius:5px}
+ul{padding-left:20px;margin:8px 0 0}li{margin:3px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Stan S4: linijska kuhinja, šank-otok i kauč na razvlačenje za dvoje</h1>
+<p>Od tri varijante najbolja je osnova <b>varijanta 1 (linijska kuhinja uz zid)</b>, jer ostavlja najviše slobodnog poda. Na nju sam dodao <b>šank-otok koji je ujedno stol za jelo</b> za 3 osobe i <b>kauč na razvlačenje s ležajem 140 × 200 cm</b> za dvije osobe. Bračni krevet 160 × 200 ostaje u spavaćoj sobi.</p>
+</div></header>
+
+<div class="wrap hero">
+<div>
+<div class="plan">
+<svg viewBox="-215 -70 980 990" role="img" aria-label="Tlocrt stana S4 s predloženim rasporedom namještaja">
+<defs>
+<pattern id="tl" width="25" height="25" patternUnits="userSpaceOnUse"><rect width="25" height="25" fill="#e9f0f3"/><path d="M25 0H0V25" fill="none" stroke="#c3d2da" stroke-width="1.2"/></pattern>
+<pattern id="bt" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="var(--tile)"/><path d="M20 0H0V20" fill="none" stroke="#cbd9e0" stroke-width="1"/></pattern>
+<style>
+text{font-family:Inter,sans-serif;fill:#1d2a36}
+.l{font-size:13px;font-weight:600}.s{font-size:10.5px}.z{font-size:15px;font-weight:700;fill:#0f4c6e;letter-spacing:.3px}
+.d{font-size:11px;fill:#e8743b;font-weight:600}
+.dash{fill:none;stroke:#e8743b;stroke-width:2;stroke-dasharray:7 5}
+.f{stroke:#5b4a3a;stroke-width:1.2}
+</style>
+</defs>
+
+<!-- balkon -->
+<rect x="-175" y="45" width="160" height="325" fill="url(#tl)" stroke="#9fb3bf"/>
+<text class="z" x="-95" y="350" text-anchor="middle">BALKON</text>
+<rect x="-150" y="110" width="70" height="28" rx="12" fill="#ddd" stroke="#888"/>
+<circle cx="-115" cy="175" r="30" fill="#c98b5e" stroke="#6b4a33"/>
+<rect x="-150" y="212" width="70" height="28" rx="12" fill="#ddd" stroke="#888"/>
+
+<!-- podovi -->
+<rect x="0" y="0" width="416" height="383" fill="var(--floor)"/>
+<rect x="416" y="285" width="147" height="98" fill="var(--floor)"/>
+<rect x="465" y="383" width="98" height="272" fill="var(--floor)"/>
+<rect x="465" y="655" width="263" height="225" fill="var(--floor)"/>
+<rect x="431" y="0" width="297" height="285" fill="#f6f1ea"/>
+<rect x="578" y="285" width="150" height="70" fill="#f6f1ea"/>
+<rect x="578" y="370" width="150" height="270" fill="url(#bt)"/>
+
+<!-- tepih -->
+<rect x="35" y="130" width="190" height="140" rx="6" fill="#eadfce"/>
+
+<!-- ZIDOVI -->
+<g fill="var(--wall)">
+<rect x="-20" y="-20" width="768" height="20"/>
+<rect x="-20" y="-20" width="20" height="418"/>
+<rect x="-20" y="383" width="485" height="15"/>
+<rect x="450" y="383" width="15" height="512"/>
+<rect x="450" y="880" width="20" height="15"/><rect x="560" y="880" width="188" height="15"/>
+<rect x="728" y="-20" width="20" height="915"/>
+<rect x="416" y="0" width="15" height="300"/>
+<rect x="431" y="285" width="30" height="15"/>
+<rect x="545" y="285" width="33" height="15"/>
+<rect x="563" y="285" width="15" height="185"/><rect x="563" y="550" width="15" height="105"/>
+<rect x="563" y="355" width="165" height="15"/>
+<rect x="563" y="640" width="165" height="15"/>
+</g>
+<!-- prozori / staklo -->
+<g fill="#bfe1f2" stroke="#5aa6cc" stroke-width="1.5">
+<rect x="143" y="-17" width="109" height="14"/>
+<rect x="547" y="-17" width="123" height="14"/>
+<rect x="-17" y="140" width="14" height="190"/>
+</g>
+<text class="s" x="-8" y="235" transform="rotate(-90 -8 235)" text-anchor="middle" style="font-size:9px">staklena stijena</text>
+
+<!-- KUHINJA linijska 285x60 -->
+<rect x="356" y="0" width="60" height="285" fill="var(--kit)" class="f"/>
+<rect x="358" y="2" width="56" height="62" fill="#ece8e2" stroke="#7a6a5a"/>
+<text class="s" x="386" y="37" text-anchor="middle">hladnjak</text>
+<rect x="361" y="110" width="50" height="52" rx="3" fill="#2b2b2b"/>
+<g fill="#555"><circle cx="374" cy="124" r="7"/><circle cx="398" cy="124" r="7"/><circle cx="374" cy="148" r="7"/><circle cx="398" cy="148" r="7"/></g>
+<rect x="362" y="200" width="48" height="44" rx="5" fill="#dfe6ea" stroke="#6b7b86"/>
+<text class="s" x="386" y="270" text-anchor="middle">PM</text>
+<text class="l" x="343" y="145" transform="rotate(-90 343 145)" text-anchor="middle">KUHINJA 285 × 60</text>
+
+<!-- ŠANK-OTOK 150x55 + stolice -->
+<rect x="206" y="40" width="60" height="150" rx="4" fill="var(--wood)" class="f"/>
+<text class="l" x="236" y="115" transform="rotate(-90 236 115)" text-anchor="middle">ŠANK-STOL 150 × 60</text>
+<g fill="#7f97a8" stroke="#334">
+<circle cx="188" cy="70" r="17"/><circle cx="188" cy="115" r="17"/><circle cx="188" cy="160" r="17"/>
+</g>
+<text class="s" x="190" y="212" text-anchor="middle">3 barske stolice</text>
+<line x1="270" y1="225" x2="352" y2="225" stroke="#e8743b" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<text class="d" x="311" y="219" text-anchor="middle">≈ 90 cm</text>
+
+<!-- TV -->
+<rect x="10" y="2" width="125" height="32" fill="#a07a58" class="f"/>
+<rect x="20" y="2" width="105" height="6" fill="#111"/>
+<text class="s" x="72" y="26" text-anchor="middle" fill="#fff" style="fill:#fff">TV 55" + komoda</text>
+
+<!-- stolić -->
+<circle cx="120" cy="200" r="28" fill="#c98b5e" class="f"/>
+<text class="s" x="120" y="204" text-anchor="middle" style="fill:#fff">stolić</text>
+
+<!-- KAUČ na razvlačenje -->
+<rect x="25" y="238" width="200" height="145" class="dash"/>
+<text class="d" x="125" y="254" text-anchor="middle">otvoren ležaj 140 × 200</text>
+<rect x="15" y="288" width="230" height="95" rx="10" fill="var(--sofa)" class="f"/>
+<rect x="15" y="350" width="230" height="33" rx="8" fill="#6f8a9d"/>
+<rect x="15" y="288" width="22" height="95" rx="8" fill="#6f8a9d"/><rect x="223" y="288" width="22" height="95" rx="8" fill="#6f8a9d"/>
+<text class="l" x="130" y="320" text-anchor="middle" style="fill:#fff">KAUČ NA RAZVLAČENJE</text>
+<text class="s" x="130" y="338" text-anchor="middle" style="fill:#fff">230 × 95, s kutijom za posteljinu</text>
+
+<!-- ormarić za posteljinu -->
+<rect x="258" y="343" width="85" height="40" fill="var(--wood)" class="f"/>
+<text class="s" x="300" y="368" text-anchor="middle">ormarić</text>
+
+<text class="z" x="80" y="100" text-anchor="middle">DNEVNI BORAVAK</text>
+<text class="s" x="360" y="330" text-anchor="middle">prolaz</text>
+
+<!-- SPAVAĆA -->
+<text class="z" x="610" y="30" text-anchor="middle">SPAVAĆA SOBA</text>
+<rect x="528" y="70" width="200" height="160" fill="var(--bed)" class="f"/>
+<rect x="690" y="80" width="34" height="62" rx="6" fill="#fff" stroke="#889"/><rect x="690" y="158" width="34" height="62" rx="6" fill="#fff" stroke="#889"/>
+<rect x="528" y="70" width="140" height="160" fill="#b8c9d5"/>
+<text class="l" x="598" y="146" text-anchor="middle">BRAČNI KREVET</text>
+<text class="s" x="598" y="162" text-anchor="middle">160 × 200</text>
+<rect x="683" y="25" width="45" height="42" fill="var(--wood)" class="f"/>
+<rect x="683" y="233" width="45" height="42" fill="var(--wood)" class="f"/>
+<rect x="431" y="50" width="25" height="170" fill="var(--wood)" class="f"/>
+<rect x="433" y="85" width="5" height="100" fill="#111"/>
+<text class="s" x="470" y="135" transform="rotate(-90 470 135)" text-anchor="middle">TV + polica 25 cm</text>
+<rect x="580" y="295" width="148" height="60" fill="var(--wood)" class="f"/>
+<line x1="654" y1="297" x2="654" y2="353" stroke="#5b4a3a"/>
+<text class="l" x="654" y="330" text-anchor="middle">ORMAR 150 klizni</text>
+<!-- vrata spavaće -->
+<path d="M461 285 L461 201 A84 84 0 0 1 545 285" fill="none" stroke="#1d2a36" stroke-width="1.5"/>
+
+<!-- KUPAONICA -->
+<rect x="578" y="370" width="150" height="80" fill="#d6e8f0" stroke="#6a8"/>
+<circle cx="653" cy="405" r="6" fill="#4a6b80"/>
+<text class="s" x="653" y="438" text-anchor="middle">tuš 140 × 80</text>
+<text class="z" x="653" y="490" text-anchor="middle" style="font-size:13px">KUPAONICA</text>
+<rect x="680" y="585" width="45" height="50" rx="16" fill="#fff" stroke="#667"/>
+<rect x="590" y="590" width="55" height="45" rx="6" fill="#fff" stroke="#667"/>
+<path d="M578 470 L658 470 A80 80 0 0 1 578 550" fill="none" stroke="#1d2a36" stroke-width="1.5"/>
+
+<!-- ULAZ -->
+<rect x="578" y="655" width="150" height="62" fill="var(--wood)" class="f"/>
+<rect x="582" y="659" width="56" height="55" fill="#fff" stroke="#667"/><circle cx="610" cy="686" r="20" fill="none" stroke="#667"/>
+<text class="s" x="683" y="684" text-anchor="middle">perilica + police</text>
+<text class="s" x="683" y="698" text-anchor="middle">(ormar 150 × 65)</text>
+<rect x="690" y="740" width="38" height="110" fill="#e7ddd0" class="f"/>
+<text class="s" x="680" y="800" transform="rotate(-90 680 800)" text-anchor="middle">cipele + vješalica</text>
+<text class="z" x="560" y="760" text-anchor="middle" style="font-size:13px">ULAZ</text>
+<path d="M470 880 L470 790 A90 90 0 0 1 560 880" fill="none" stroke="#1d2a36" stroke-width="1.5"/>
+<text class="z" x="514" y="560" text-anchor="middle" transform="rotate(-90 514 560)" style="font-size:12px">HODNIK</text>
+
+<!-- kote -->
+<g stroke="#4d5f72" stroke-width="1"><line x1="0" y1="-45" x2="416" y2="-45"/><line x1="431" y1="-45" x2="728" y2="-45"/>
+<line x1="0" y1="-52" x2="0" y2="-38"/><line x1="416" y1="-52" x2="416" y2="-38"/><line x1="431" y1="-52" x2="431" y2="-38"/><line x1="728" y1="-52" x2="728" y2="-38"/></g>
+<text class="s" x="208" y="-52" text-anchor="middle">416 cm</text><text class="s" x="580" y="-52" text-anchor="middle">297 cm</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e8743b"/></marker></defs>
+</svg>
+</div>
+<p class="note">Idejna skica u mjerilu, crtana prema kotama s vaših tlocrta (416, 297, 383 cm). Mjere hodnika, kupaonice i ulaza su približne i treba ih provjeriti na licu mjesta. Isprekidana narančasta linija prikazuje razvučen kauč.</p>
+</div>
+
+<div class="pts">
+<div class="pt"><h3><span class="n">1</span>Linijska kuhinja 285 cm uz zid</h3><p>Ostaje na istom zidu kao u sve tri varijante, pa se priključci vode ne seljaju. Raspored od vrha prema dolje: hladnjak, radna ploha, ploča za kuhanje, sudoper s perilicom posuđa. Gornji elementi idu do stropa.</p></div>
+<div class="pt"><h3><span class="n">2</span>Šank-otok umjesto stola</h3><p>Samostojeći šank 150 × 60 cm paralelno s kuhinjom, na visini 90 cm. Prema kuhinji služi kao dodatna radna ploha, a s druge strane je stol za jelo s 3 barske stolice. Do kuhinje ostaje oko 90 cm prolaza. Ploča s prepustom od 25–30 cm omogućuje da se stolice potpuno uguraju ispod.</p></div>
+<div class="pt"><h3><span class="n">3</span>Kauč na razvlačenje za 2 osobe</h3><p>Kauč od 230 cm stoji uz donji zid, a TV je nasuprot njemu, lijevo od prozora. Razvučen daje ležaj 140 × 200 cm. Stolić je pomičan, pa se navečer samo odmakne. Kauč ima kutiju za posteljinu, a uz njega je i ormarić za jastuke.</p></div>
+<div class="pt"><h3><span class="n">4</span>Spavaća soba ostaje mirna</h3><p>Bračni krevet 160 × 200 s dva noćna ormarića, klizni ormar od 150 cm i plitka polica s TV-om na suprotnom zidu. Ništa od dnevnog boravka ne prelazi u spavaću sobu.</p></div>
+<div class="pt"><h3><span class="n">5</span>Staklena stijena ostaje slobodna</h3><p>Između stolica i kauča uvijek ostaje prolaz do balkona. Danju dnevni boravak tako djeluje veći, a balkon je produžetak sobe.</p></div>
+</div>
+</div>
+
+<section class="alt"><div class="wrap">
+<h2>Usporedba triju postojećih varijanti</h2>
+<div class="vs">
+<div class="v win"><span class="tag">Najbolja osnova</span><h3>Var. 1: Otvoren i funkcionalan</h3>
+<div class="bar">slobodan pod<span class="t"><i style="width:90%"></i></span></div>
+<div class="bar">kuhinja<span class="t"><i style="width:70%"></i></span></div>
+<div class="bar">jelo<span class="t"><i style="width:40%"></i></span></div>
+<div class="bar">spavanje gostiju<span class="t"><i style="width:30%"></i></span></div>
+<ul><li>Kuhinja uz zid zauzima najmanje prostora</li><li>Sklopivi stol nije pravo mjesto za jelo</li><li>Ravni kauč od 220 × 88 cm nije za spavanje</li></ul></div>
+<div class="v"><h3>Var. 2: Kutna garnitura i šank</h3>
+<div class="bar">slobodan pod<span class="t"><i style="width:60%"></i></span></div>
+<div class="bar">kuhinja<span class="t"><i style="width:70%"></i></span></div>
+<div class="bar">jelo<span class="t"><i style="width:45%"></i></span></div>
+<div class="bar">spavanje gostiju<span class="t"><i style="width:55%"></i></span></div>
+<ul><li>Šank je okrenut zidu, pa se sjedi licem prema zidu</li><li>Kutna garnitura 240 × 155 cm zauzima veliki dio sobe</li><li>Prolaz od 90 cm, malo tijesno</li></ul></div>
+<div class="v"><h3>Var. 3: U-kuhinja i kutna</h3>
+<div class="bar">slobodan pod<span class="t"><i style="width:35%"></i></span></div>
+<div class="bar">kuhinja<span class="t"><i style="width:95%"></i></span></div>
+<div class="bar">jelo<span class="t"><i style="width:55%"></i></span></div>
+<div class="bar">spavanje gostiju<span class="t"><i style="width:50%"></i></span></div>
+<ul><li>Najviše radne plohe, ali kuhinja zauzima pola sobe</li><li>Render djeluje prostranije nego što soba od 4,16 m stvarno jest</li><li>Kauč je stisnut uz staklenu stijenu</li></ul></div>
+</div>
+</div></section>
+
+<section><div class="wrap two">
+<div><h2>Što kupiti, s mjerama</h2>
+<ul>
+<li>Kauč na razvlačenje: širina 220–235 cm, dubina do 95 cm, ležaj 140 × 200 s pravim madracem (sustav "klik-klak" ili izvlačni, s kutijom)</li>
+<li>Šank-otok: 150 × 60 cm, visina 90 cm, prepust ploče 25–30 cm</li>
+<li>3 barske stolice, visina sjedala 65 cm, bez naslona ili s niskim naslonom</li>
+<li>TV komoda: viseća, do 130 cm, dubina 35 cm</li>
+<li>Ormar u spavaćoj sobi: 150 × 60 cm, klizna vrata</li>
+</ul></div>
+<div><h2>Ako želite stol za 4 osobe</h2>
+<p>Šank-otok može imati preklopnu ploču od 40 cm na kraju prema prozoru. Kad se otvori, šank postaje stol od 190 cm za 4 osobe. Druga mogućnost je šank na visini stola (75 cm) s običnim stolicama. To je udobnije za duži objed, ali tada šank ne služi kao produžetak kuhinjske plohe.</p></div>
+</div></section>
+</body>
+</html>
