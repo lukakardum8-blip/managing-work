@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stan S4 – 3D dnevni boravak</title>
+<meta name="claude:search" content="Interaktivni 3D model dnevnog boravka od oko 16 m² s linijskom kuhinjom, šank-stolom s barskim stolicama, kaučem na razvlačenje i staklenom stijenom prema balkonu. Model se okreće mišem ili prstom, a gumbi mijenjaju pogled i razvlače kauč u ležaj. Izgleda kao maketa sobe bez stropa.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1b26);--ink:light-dark(#10223a,#e8eef3);--mute:light-dark(#4d5f72,#a9b8c6);--sea:#0f4c6e;--acc:#e8743b;--sky:light-dark(#e7f1f7,#13293a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--sea);color:#fff;padding:22px 0 18px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+h1{font:700 clamp(28px,4.4vw,44px)/1.08 Outfit,Inter,sans-serif;margin:0}
+header p{margin:8px 0 0;color:#d8e9f3;max-width:70ch}
+#stage{position:relative;height:min(72vh,720px);min-height:380px;background:linear-gradient(#cfe6f3,#f4efe6)}
+#c{width:100%;height:100%;display:block;touch-action:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#10223a;font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--sea);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true],button.on{background:var(--sea);color:#fff}
+#bed{border-color:var(--acc)}#bed[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:6px 0 30px}
+.info h3{font:600 18px Outfit,sans-serif;margin:0 0 4px}.info p{margin:0;color:var(--mute)}
+.hint{font-size:13px;color:var(--mute);margin:0 0 4px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Dnevni boravak u 3D</h1>
+<p>Prostor od 416 × 383 cm s linijskom kuhinjom, šank-stolom za tri osobe i kaučem koji se razvlači u ležaj 140 × 200 cm. Model okrećete mišem ili prstom, a kotačićem ili s dva prsta ga približavate.</p>
+</div></header>
+<div id="stage"><canvas id="c"></canvas><div id="load">Učitavam 3D model…</div></div>
+<div class="wrap">
+<div class="bar" role="group" aria-label="Pogled">
+<button id="v1" class="on">Maketa</button>
+<button id="v2">Iz hodnika</button>
+<button id="v3">Iz kuhinje prema balkonu</button>
+<button id="v4">Odozgo</button>
+<button id="bed" aria-pressed="false">Razvuci kauč</button>
+</div>
+<p class="hint">Zidovi okrenuti prema vama automatski se sakriju, kao kod makete. Boje i materijali su prijedlog i lako se mijenjaju.</p>
+<div class="info">
+<div><h3>Kuhinja 285 × 60</h3><p>Bijele fronte bez ručki, hrastova radna ploha, visoki hladnjak uz prozorski zid i gornji elementi do stropa.</p></div>
+<div><h3>Šank-stol 150 × 60</h3><p>Hrastova ploča na 90 cm s prepustom prema dnevnom boravku. Tri barske stolice potpuno se uguraju ispod ploče.</p></div>
+<div><h3>Kauč na razvlačenje</h3><p>Širok 230 cm, a razvučen daje ležaj 140 × 200 cm. Stolić se pritom odmakne prema staklenoj stijeni.</p></div>
+<div><h3>Staklena stijena</h3><p>Prolaz do balkona ostaje slobodan. TV je na zidu nasuprot kauču, lijevo od prozora.</p></div>
+</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const cv=document.getElementById('c'),stage=document.getElementById('stage');
+if(!window.THREE){document.getElementById('load').textContent='3D biblioteka se nije učitala.';}else{
+document.getElementById('load').remove();
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const S=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(45,1,0.05,100);
+const ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*0.495;ctl.minDistance=1;ctl.maxDistance=14;
+
+S.add(new THREE.HemisphereLight(0xfff6ea,0x8a7a66,0.6));
+const sun=new THREE.DirectionalLight(0xfff1dc,0.7);sun.position.set(-5,6,2.5);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6});sun.shadow.bias=-0.0006;S.add(sun);
+const amb=new THREE.PointLight(0xffe2bf,0.35,8);amb.position.set(2,2.4,1.8);S.add(amb);
+
+const M=c=>new THREE.MeshStandardMaterial({color:c,roughness:0.75});
+const mat={floor:M(0xd9bf9c),wall:M(0xf4f1ec),white:M(0xf7f7f5),oak:M(0xc49a6c),dark:M(0x2a2a2a),sofa:M(0x8ea3b0),sofa2:M(0x7a909e),
+rug:M(0xe3d6c2),steel:new THREE.MeshStandardMaterial({color:0xb9c0c5,metalness:0.6,roughness:0.35}),
+glass:new THREE.MeshStandardMaterial({color:0xbfe3f5,transparent:true,opacity:0.25,roughness:0.05}),
+frame:M(0x3a3f44),tile:M(0xd8d2c8),green:M(0x6f8f5a),pot:M(0xd9cbb5),bed:M(0xfaf7f2),pillow:M(0xe9e2d6),throw:M(0xd98c5f),screen:new THREE.MeshStandardMaterial({color:0x101418,roughness:0.2,metalness:0.3})};
+const B=(w,h,d,m,x,y,z,p=S)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const C=(r1,r2,h,m,x,y,z,p=S,s=24)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,s),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+
+const W=4.16,D=3.83,H=2.6,T=0.15;
+B(W+0.54,0.04,D,mat.floor,(W+0.54)/2,-0.02,D/2);
+// walls with in-normals for cutaway
+const walls=[];
+const wall=(parts,n,c)=>{const g=new THREE.Group();parts.forEach(a=>B(a[0],a[1],a[2],mat.wall,a[3],a[4],a[5],g));S.add(g);walls.push({g,n:new THREE.Vector3(...n),c:new THREE.Vector3(...c)})};
+// back wall z=0 with window 1.43..2.52, sill .95 top 2.2
+wall([[1.43+T,H,T,(1.43-T)/2,H/2,-T/2],[W+T-2.52,H,T,(2.52+W+T)/2,H/2,-T/2],[1.09,0.95,T,1.975,0.475,-T/2],[1.09,0.4,T,1.975,2.4,-T/2]],[0,0,1],[W/2,1.3,-T/2]);
+B(1.09,0.05,0.2,mat.white,1.975,0.95,0.02);
+const win=B(1.09,1.25,0.02,mat.glass,1.975,1.575,-T/2);
+// left wall x=0, glass 1.40..3.30
+wall([[T,H,1.40,-T/2,H/2,0.70],[T,H,0.53,-T/2,H/2,3.565],[T,0.3,1.9,-T/2,2.45,2.35]],[1,0,0],[-T/2,1.3,D/2]);
+B(0.04,2.3,1.9,mat.glass,-T/2,1.15,2.35);
+[1.40,2.35,3.30].forEach(z=>B(0.06,2.3,0.05,mat.frame,-T/2,1.15,z));B(0.06,0.05,1.9,mat.frame,-T/2,2.3,2.35);
+// right wall x=W, 0..2.85
+wall([[T,H,2.85,W+T/2,H/2,1.425]],[-1,0,0],[W+T/2,1.3,1.4]);
+// front wall z=D
+wall([[W+0.54,H,T,(W+0.54)/2,H/2,D+T/2]],[0,0,-1],[W/2,1.3,D+T/2]);
+
+// balcony
+B(1.6,0.06,3.25,mat.tile,-0.95,-0.03,2.07);
+for(let z=0.5;z<3.7;z+=0.12)C(0.01,0.01,1,mat.frame,-1.72,0.5,z,S,6);
+B(0.04,0.04,3.25,mat.frame,-1.72,1.0,2.07);
+C(0.35,0.35,0.03,mat.oak,-1.0,0.73,1.7);C(0.04,0.04,0.72,mat.frame,-1.0,0.36,1.7);
+[[-1.0,1.15],[-1.0,2.25]].forEach(([x,z])=>{B(0.42,0.04,0.42,mat.oak,x,0.45,z);B(0.42,0.4,0.04,mat.oak,x,0.67,z+(z<1.7?-0.2:0.2))});
+// olive tree on balcony
+C(0.18,0.14,0.4,mat.pot,-0.45,0.2,3.35);C(0.03,0.04,0.9,mat.oak,-0.45,0.85,3.35);
+[[0,1.4,0],[0.18,1.3,0.1],[-0.15,1.35,-0.1]].forEach(([a,b,c])=>{const s=new THREE.Mesh(new THREE.SphereGeometry(0.26,12,10),mat.green);s.position.set(-0.45+a,b,3.35+c);s.castShadow=true;S.add(s)});
+
+// rug
+B(1.9,0.012,1.4,mat.rug,1.3,0.006,2.0);
+
+// KITCHEN x 3.56..4.16, z 0..2.85
+const kx=3.86;
+B(0.6,0.82,2.25,mat.white,kx,0.47,0.6+2.25/2);B(0.6,0.1,2.25,mat.dark,kx+0.03,0.05,0.6+2.25/2);
+B(0.62,0.04,2.25,mat.oak,kx-0.01,0.9,0.6+2.25/2);
+B(0.6,2.2,0.6,mat.white,kx,1.1,0.3);B(0.02,2.0,0.01,mat.frame,kx-0.3,1.1,0.3);
+B(0.35,0.7,2.25,mat.white,4.16-0.175,1.95,0.6+2.25/2);
+B(0.6,0.3,2.85,mat.white,kx,2.45,1.425);
+B(0.02,0.5,2.25,mat.tile,4.15,1.17,0.6+2.25/2);
+B(0.5,0.01,0.55,mat.screen,kx,0.925,1.36);
+B(0.42,0.02,0.4,mat.steel,kx,0.915,2.2);C(0.012,0.012,0.3,mat.steel,4.05,1.07,2.2,S,8);B(0.18,0.015,0.015,mat.steel,3.98,1.22,2.2);
+for(let z=0.62;z<2.85;z+=0.45)B(0.005,0.72,0.005,mat.frame,kx-0.302,0.48,z);
+
+// BAR x 2.06..2.66, z .4..1.9
+B(0.5,0.86,1.4,mat.white,2.41,0.43,1.15);
+B(0.72,0.04,1.5,mat.oak,2.3,0.9,1.15);
+B(0.72,0.88,0.04,mat.oak,2.3,0.44,0.42);B(0.72,0.88,0.04,mat.oak,2.3,0.44,1.88);
+[0.7,1.15,1.6].forEach(z=>{C(0.2,0.2,0.07,mat.sofa2,1.88,0.66,z);C(0.02,0.02,0.62,mat.oak,1.88,0.32,z,S,8);
+const r=new THREE.Mesh(new THREE.TorusGeometry(0.15,0.008,6,20),mat.oak);r.rotation.x=Math.PI/2;r.position.set(1.88,0.25,z);S.add(r);
+C(0.2,0.2,0.012,mat.oak,1.88,0.01,z);B(0.04,0.2,0.32,mat.sofa2,1.7,0.78,z)});
+// pendant lights over bar
+[0.75,1.55].forEach(z=>{C(0.004,0.004,1.1,mat.frame,2.3,2.05,z,S,4);const sh=C(0.02,0.13,0.18,mat.oak,2.3,1.42,z);sh.castShadow=false;const l=new THREE.PointLight(0xffd9a8,0.12,2.5);l.position.set(2.3,1.35,z);S.add(l)});
+// bowl on bar
+C(0.12,0.06,0.08,mat.pot,2.3,0.96,1.15);
+
+// TV wall z=0, x .10..1.35
+B(1.25,0.32,0.35,mat.oak,0.73,0.45,0.18);
+B(1.24,0.72,0.04,mat.screen,0.73,1.3,0.03);
+// plant next to TV
+C(0.13,0.1,0.3,mat.pot,0.08+0.12,0.15,0.55);[[0,0.75],[0.06,0.62],[-0.05,0.6]].forEach(([a,b])=>{const s=new THREE.Mesh(new THREE.SphereGeometry(0.17,10,8),mat.green);s.position.set(0.2+a,b,0.55+a);s.castShadow=true;S.add(s)});
+
+// SOFA x .15..2.45, z 2.88..3.83
+const sofa=new THREE.Group();S.add(sofa);
+B(2.3,0.25,0.95,mat.sofa2,1.3,0.17,3.355,sofa);
+const back=B(2.3,0.5,0.22,mat.sofa,1.3,0.55,3.72,sofa);
+B(0.2,0.55,0.95,mat.sofa,0.25,0.33,3.355,sofa);B(0.2,0.55,0.95,mat.sofa,2.35,0.33,3.355,sofa);
+const seats=[0.83,1.77].map(x=>B(0.93,0.16,0.72,mat.sofa,x,0.37,3.24,sofa));
+[0.6,1.1,1.55,2.0].forEach((x,i)=>{const p=B(0.42,0.38,0.13,i%2?mat.pillow:mat.throw,x,0.63,3.55,sofa);p.rotation.x=-0.25});
+// open bed
+const bed=new THREE.Group();S.add(bed);bed.visible=false;
+B(2.0,0.2,1.4,mat.sofa2,1.3,0.2,3.13,bed);B(1.96,0.12,1.36,mat.bed,1.3,0.36,3.13,bed);
+[0.85,1.75].forEach(x=>B(0.6,0.12,0.35,mat.pillow,x,0.47,3.55,bed));B(1.96,0.04,0.8,mat.throw,1.3,0.43,2.82,bed);
+[0.45,2.15].forEach(x=>B(0.06,0.2,0.06,mat.frame,x,0.1,2.48,bed));
+// coffee table
+const tbl=new THREE.Group();S.add(tbl);
+C(0.3,0.3,0.04,mat.oak,0,0.42,0,tbl);C(0.22,0.24,0.38,mat.oak,0,0.2,0,tbl);C(0.06,0.05,0.1,mat.pot,0.08,0.49,0.05,tbl);
+tbl.position.set(1.2,0,2.0);
+// cabinet near sofa
+B(0.85,0.8,0.4,mat.oak,3.0,0.4,3.62);C(0.1,0.08,0.25,mat.pot,3.15,0.93,3.6);
+// floor lamp
+C(0.15,0.15,0.02,mat.frame,0.45,0.01,2.6);C(0.012,0.012,1.55,mat.frame,0.45,0.78,2.6,S,6);C(0.14,0.2,0.25,mat.pot,0.45,1.6,2.6);
+// wall art above sofa
+B(1.0,0.6,0.03,mat.tile,1.3,1.55,3.815);B(0.9,0.5,0.01,mat.green,1.3,1.55,3.8);
+
+// hall opening floor
+B(0.54,0.04,0.98,mat.floor,W+0.27,-0.02,3.34);
+
+const views={v1:[[6.2,5.4,7.0],[1.9,0.6,1.8]],v2:[[4.55,1.6,3.6],[1.0,0.9,1.3]],v3:[[3.45,1.7,0.25],[0.0,0.7,2.9]],v4:[[2.0,9.5,2.6],[2.0,0,1.9]]};
+let tgtP=null,tgtT=null;
+const setView=(k,instant)=>{const [p,t]=views[k];tgtP=new THREE.Vector3(...p);tgtT=new THREE.Vector3(...t);
+if(instant||matchMedia('(prefers-reduced-motion: reduce)').matches){cam.position.copy(tgtP);ctl.target.copy(tgtT);tgtP=null}
+document.querySelectorAll('.bar button:not(#bed)').forEach(b=>b.classList.toggle('on',b.id===k))};
+['v1','v2','v3','v4'].forEach(k=>document.getElementById(k).addEventListener('click',()=>setView(k)));
+ctl.addEventListener('start',()=>{tgtP=null});
+const bb=document.getElementById('bed');
+bb.addEventListener('click',()=>{const on=bb.getAttribute('aria-pressed')!=='true';bb.setAttribute('aria-pressed',on);bb.textContent=on?'Složi kauč':'Razvuci kauč';
+bed.visible=on;seats.forEach(s=>s.visible=!on);tbl.position.set(on?0.55:1.2,0,on?1.75:2.0)});
+setView('v1',true);
+
+const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+const ro=new ResizeObserver(size);ro.observe(stage);size();
+const tmp=new THREE.Vector3();
+const loop=()=>{requestAnimationFrame(loop);
+if(tgtP){cam.position.lerp(tgtP,0.08);ctl.target.lerp(tgtT,0.08);if(cam.position.distanceTo(tgtP)<0.01)tgtP=null}
+ctl.update();
+walls.forEach(w=>{tmp.copy(cam.position).sub(w.c);w.g.visible=tmp.dot(w.n)>0.05});
+R.render(S,cam)};
+loop();
+}
+}
+</script>
+</body>
+</html>
